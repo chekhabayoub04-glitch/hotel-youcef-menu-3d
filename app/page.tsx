@@ -1,8 +1,8 @@
-import { Footer } from "@/components/Footer";
 import { LangProvider } from "@/components/LangProvider";
 import { ScrollManager } from "@/components/ScrollManager";
-import { SeptHeader } from "@/components/sept/SeptHeader";
-import { SeptMenu } from "@/components/sept/SeptMenu";
+import { EditorialFooter } from "@/components/editorial/EditorialFooter";
+import { EditorialMenu } from "@/components/editorial/EditorialMenu";
+import { Masthead } from "@/components/editorial/Masthead";
 import type { Menu } from "@/lib/types";
 import menu from "@/public/menu.json";
 
@@ -10,11 +10,11 @@ export default function Home() {
   return (
     <LangProvider>
       <ScrollManager />
-      <SeptHeader />
+      <Masthead />
       <main>
-        <SeptMenu initial={menu as Menu} />
+        <EditorialMenu initial={menu as Menu} />
       </main>
-      <Footer />
+      <EditorialFooter />
     </LangProvider>
   );
 }

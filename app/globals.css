@@ -2,37 +2,46 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* ─── "Carte Éditoriale" — warm paper + espresso ink, terracotta & saffron accents ─── */
 :root,
-[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --surface: #121212;
-  --surface-2: #1a1918;
-  --line: rgba(201, 162, 74, 0.18);
-  --text: #f3eee4;
-  --muted: #a39d92;
-  --gold: #c9a24a;
-  --gold-soft: #e2c47c;
-  --gold-ink: #0a0a0a;
-  --hairline: rgba(255, 255, 255, 0.12);
-  --thumb: #161616;
-  --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
-  color-scheme: dark;
+[data-theme="light"] {
+  --bg: #f5efe4;          /* warm paper */
+  --surface: #fbf7f0;
+  --surface-2: #ede4d3;
+  --line: rgba(36, 26, 19, 0.16);
+  --hairline: rgba(36, 26, 19, 0.12);
+  --thumb: #ece2cf;
+  --text: #241a13;        /* espresso ink */
+  --muted: #6a5b4d;
+  --gold: #8a611c;        /* brass — readable on paper */
+  --gold-soft: #a2752a;
+  --gold-ink: #ffffff;
+  --accent: #b04a22;      /* terracotta */
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(176, 74, 34, 0.1);
+  --saffron: #e2a23b;
+  --shadow: 0 24px 50px -30px rgba(72, 44, 20, 0.45);
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  --bg: #f8f4ec;
-  --surface: #ffffff;
-  --surface-2: #f1ebdf;
-  --line: rgba(150, 112, 38, 0.22);
-  --text: #1a1712;
-  --muted: #6e665a;
-  --gold: #a57f2c;
-  --gold-soft: #8a6a22;
-  --gold-ink: #ffffff;
-  --hairline: rgba(26, 23, 18, 0.14);
-  --thumb: #efe8da;
-  --shadow: 0 20px 45px -25px rgba(80, 60, 20, 0.35);
-  color-scheme: light;
+[data-theme="dark"] {
+  --bg: #16110d;          /* espresso */
+  --surface: #1e1712;
+  --surface-2: #271e17;
+  --line: rgba(244, 236, 223, 0.16);
+  --hairline: rgba(244, 236, 223, 0.12);
+  --thumb: #241b15;
+  --text: #f4ecdf;
+  --muted: #b9aa96;
+  --gold: #d9b26a;
+  --gold-soft: #e8c987;
+  --gold-ink: #16110d;
+  --accent: #e8774a;
+  --accent-ink: #1a0f09;
+  --accent-soft: rgba(232, 119, 74, 0.14);
+  --saffron: #f0b556;
+  --shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -47,20 +56,26 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-gold-ink: var(--gold-ink);
-  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-saffron: var(--saffron);
+  --font-serif: var(--font-display), Georgia, serif;
+  --font-playfair: var(--font-display), Georgia, serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-arabic: var(--font-ar), var(--font-body), sans-serif;
-  --font-playfair: var(--font-playfair), "Playfair Display", Georgia, serif;
   --shadow-card: var(--shadow);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 3.25rem; /* height of the sticky chapter index */
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  /* Barely-there paper grain (inline SVG noise, ~0.3 KB). */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -68,8 +83,8 @@ body {
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--gold-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -128,9 +143,9 @@ body {
 :lang(ar) * { letter-spacing: 0 !important; }
 :lang(ar) .font-serif, :lang(ar) .font-playfair { font-family: var(--font-ar-display), serif; }
 
-/* Visible keyboard focus everywhere (2px gold ring). */
+/* Visible keyboard focus everywhere (2px accent ring). */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -141,3 +156,11 @@ body {
 .ar-sheet[open]::backdrop { animation: fade-up 0.3s ease-out; }
 @media (min-width: 640px) { .ar-sheet[open] { animation-name: sheet-in; animation-duration: 0.28s; } }
 @media (prefers-reduced-motion: reduce) { .ar-sheet[open], .ar-sheet[open]::backdrop { animation: none; } }
+
+/* Editorial details */
+.leader { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted var(--line); transform: translateY(-0.3em); }
+.italic-accent { font-style: italic; color: var(--accent); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.thumb-glow { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--surface) 85%, transparent), transparent 70%), var(--thumb); }
+
+/* Arabic fonts have no true italic: keep the accent word upright, color only. */
+:lang(ar) .italic-accent { font-style: normal; }

@@ -80,8 +80,8 @@ export function DishAR({ dish, viewerButton = true }: { dish: Dish; viewerButton
         aria-haspopup={supported ? undefined : "dialog"}
         className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition active:scale-[0.97] ${
           supported
-            ? "bg-gradient-to-b from-[#e2c47c] to-[#b38a35] text-[#141210] shadow-[0_8px_24px_-12px_rgba(201,162,74,0.9)] hover:brightness-110"
-            : "border border-gold/50 bg-gold/10 text-gold-soft hover:border-gold hover:bg-gold/20"
+            ? "bg-accent text-accent-ink shadow-[0_10px_24px_-14px_var(--accent)] hover:brightness-110"
+            : "border border-line text-text hover:border-accent hover:text-accent"
         }`}
       >
         {supported ? <CameraIcon className="size-[18px]" /> : <CubeIcon className="size-[18px]" />}
@@ -94,7 +94,7 @@ export function DishAR({ dish, viewerButton = true }: { dish: Dish; viewerButton
           aria-haspopup="dialog"
           aria-label={`${t.view3d} — ${dishName(dish, lang)}`}
           title={t.view3d}
-          className="grid size-11 place-items-center rounded-full border border-gold/50 bg-gold/10 text-gold-soft transition hover:border-gold hover:bg-gold/20"
+          className="grid size-11 place-items-center rounded-full border border-line text-text transition hover:border-accent hover:text-accent"
         >
           <CubeIcon className="size-[18px]" />
         </button>
@@ -172,7 +172,7 @@ export function DishARSheet({ dish, src, iosSrc, ar, onClose }: { dish: Dish; sr
     >
       <header className="flex items-start justify-between gap-4 px-5 pb-3 pt-5 sm:px-7 sm:pt-6">
         <div className="min-w-0">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-gold">{t.badge3d} · {t.realSize}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">{t.badge3d} · {t.realSize}</p>
           <h2 id={`ar-title-${dish.id}`} className="mt-1 font-serif text-3xl leading-tight text-text">{name}</h2>
           <p className="mt-1 font-semibold tabular-nums text-gold">
             {dish.prices.length > 1 && `${t.from} `}
@@ -183,7 +183,7 @@ export function DishARSheet({ dish, src, iosSrc, ar, onClose }: { dish: Dish; sr
           type="button"
           onClick={() => dialog.current?.close()}
           aria-label={t.close}
-          className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted transition hover:border-gold hover:text-gold"
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent"
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
             <path d="M6 6l12 12M18 6 6 18" />
@@ -191,7 +191,7 @@ export function DishARSheet({ dish, src, iosSrc, ar, onClose }: { dish: Dish; sr
         </button>
       </header>
 
-      <div className="relative mx-3 aspect-square max-h-[58dvh] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,rgba(201,162,74,0.18),transparent_65%)] bg-surface-2 sm:mx-5 sm:aspect-[4/3]">
+      <div className="relative mx-3 aspect-square max-h-[58dvh] overflow-hidden rounded-2xl thumb-glow sm:mx-5 sm:aspect-[4/3]">
         {ready ? (
           <model-viewer
             ref={viewer}
@@ -216,13 +216,13 @@ export function DishARSheet({ dish, src, iosSrc, ar, onClose }: { dish: Dish; sr
             style={{ width: "100%", height: "100%", background: "transparent", ["--poster-color" as string]: "transparent" }}
           >
             <div slot="progress-bar" className={`absolute inset-x-6 bottom-5 h-1 overflow-hidden rounded-full bg-white/10 transition-opacity duration-300 ${loaded ? "opacity-0" : "opacity-100"}`}>
-              <div className="h-full rounded-full bg-gold transition-[width] duration-200" style={{ width: `${Math.round(progress * 100)}%` }} />
+              <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${Math.round(progress * 100)}%` }} />
             </div>
             {/* model-viewer only displays this slot when canActivateAR is true. */}
             <button
               slot="ar-button"
               type="button"
-              className="absolute inset-x-4 bottom-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#e2c47c] to-[#b38a35] px-6 text-[15px] font-semibold text-[#141210] shadow-[0_10px_30px_-10px_rgba(201,162,74,0.9)] transition hover:brightness-110 active:scale-[0.98] sm:inset-x-auto sm:start-1/2 sm:-translate-x-1/2 sm:px-8 rtl:sm:translate-x-1/2"
+              className="absolute inset-x-4 bottom-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[15px] font-semibold text-accent-ink shadow-[0_12px_28px_-14px_var(--accent)] transition hover:brightness-110 active:scale-[0.98] sm:inset-x-auto sm:start-1/2 sm:-translate-x-1/2 sm:px-8 rtl:sm:translate-x-1/2"
             >
               <CameraIcon />
               {t.arView}

@@ -10,7 +10,7 @@ import { useLang } from "../LangProvider";
  * Square dish thumbnail: shows the rendered poster immediately, then swaps in a slowly rotating
  * live 3D model once it scrolls into view (model-viewer pauses rendering when off-screen).
  */
-export function ModelThumb({ dish, onEnlarge }: { dish: Dish; onEnlarge: () => void }) {
+export function ModelThumb({ dish, onEnlarge, className = "w-28 sm:w-[180px]" }: { dish: Dish; onEnlarge: () => void; className?: string }) {
   const { lang, t } = useLang();
   const box = useRef<HTMLButtonElement>(null);
   const [ready, setReady] = useState(false);
@@ -39,7 +39,7 @@ export function ModelThumb({ dish, onEnlarge }: { dish: Dish; onEnlarge: () => v
       type="button"
       onClick={onEnlarge}
       aria-label={`${t.enlarge} — ${name}`}
-      className="group/thumb relative aspect-square w-28 shrink-0 overflow-hidden border border-hairline bg-thumb sm:w-[180px]"
+      className={`group/thumb thumb-glow relative aspect-square shrink-0 overflow-hidden rounded-[22px] transition-transform duration-500 ease-out hover:-translate-y-0.5 ${className}`}
     >
       {/* Poster until model-viewer takes over; model-viewer then keeps showing the same poster until its first frame is drawn. */}
       {!ready && (
@@ -70,11 +70,14 @@ export function ModelThumb({ dish, onEnlarge }: { dish: Dish; onEnlarge: () => v
           loading="lazy"
           reveal="auto"
           style={{ width: "100%", height: "100%", background: "transparent", pointerEvents: "none", ["--poster-color" as string]: "transparent" }}
-        />
+        >
+          {/* Hide model-viewer's default loading bar: the poster already shows the dish. */}
+          <div slot="progress-bar" />
+        </model-viewer>
       )}
       <span
         aria-hidden
-        className="absolute end-1.5 top-1.5 grid size-8 place-items-center rounded-full bg-black/55 text-[#e2c47c] opacity-90 backdrop-blur transition group-hover/thumb:scale-110 group-hover/thumb:opacity-100"
+        className="absolute end-2 top-2 grid size-8 place-items-center rounded-full bg-surface/85 text-text shadow-sm backdrop-blur transition group-hover/thumb:scale-110 group-hover/thumb:text-accent"
       >
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
